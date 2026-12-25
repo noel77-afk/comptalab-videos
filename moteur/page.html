@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{background:#061A38;color:#fff;font-family:Inter,sans-serif;overflow:hidden;position:relative;width:100vw;height:100vh}
+body:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 90% 5%,rgba(0,167,152,.38),transparent 48%),radial-gradient(circle at 0 100%,rgba(251,191,36,.13),transparent 45%)}
+#top{position:absolute;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center}
+.logo{font:800 42px Poppins;letter-spacing:-1px}.logo i,.g{color:#2BD3C2;font-style:normal}.y{color:#FBBF24}
+#tag{background:#FBBF24;color:#2A1A00;border-radius:99px;padding:10px 24px;font:800 26px Poppins}
+#bar{position:absolute;left:60px;right:60px;height:9px;border-radius:9px;background:#ffffff22;overflow:hidden}#bar b{display:block;height:100%;background:linear-gradient(90deg,#2BD3C2,#FBBF24)}
+.sc{position:absolute;left:60px;right:60px;display:flex;flex-direction:column;justify-content:center;gap:30px;opacity:0}
+h1{font:800 var(--h)/1.14 Poppins;letter-spacing:-2px}h2{font:800 calc(var(--h)*.7)/1.18 Poppins;letter-spacing:-1.5px}
+p{font:600 38px/1.4 Inter;color:#C9D7EC}.card{background:#FDFDFB;color:#0B1F3A;border-radius:34px;padding:32px 38px;box-shadow:0 30px 70px #0007}
+.k{font:800 25px Inter;letter-spacing:3px;color:#7A8BA6}.row{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:17px 0;border-top:3px solid #E7EDF5;font:600 33px/1.25 Inter}.row b{font:800 36px Poppins;white-space:nowrap}
+.j{display:grid;grid-template-columns:1fr 205px 205px;align-items:center;border-top:3px solid #E7EDF5;padding:15px 0;font:800 33px Poppins}.j>*:nth-child(n+2){text-align:right}.j span{display:block;font:600 25px/1.25 Inter;color:#5B6E8C}
+.j.h{font:800 22px Inter;letter-spacing:2px;color:#7A8BA6;border:0;padding:0 0 10px}.bad{background:#E11D48;color:#fff}.bad p{color:#fff}
+.ok{align-self:center;background:#16A34A;border-radius:99px;padding:15px 34px;font:800 34px Poppins}.n{display:flex;gap:24px;align-items:center;font:700 38px/1.3 Poppins}.n i{flex:none;width:66px;height:66px;border-radius:20px;background:#2BD3C2;color:#04231F;font:800 36px/66px Poppins;text-align:center}
+#cd{font:800 210px/1 Poppins;text-align:center;color:#FBBF24}.c{text-align:center}.pill{align-self:center;background:#2BD3C2;color:#04231F;border-radius:99px;padding:22px 46px;font:800 44px Poppins}
+</style><div id="top"><div class="logo">Compta<i>Lab</i></div><div id="tag"></div></div><div id="bar"><b></b></div><div id="S"></div><script>
+const X=__SPEC__,V=X.format!='carre',$=q=>document.querySelector(q),f=n=>n&&typeof n=='number'?String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0'):(n||'');
+const m=s=>String(s).replace(/(\d) (?=\d{3})/g,'$1\u00a0').replace(/ ([?!:;»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/\*(.+?)\*/g,'<span class="y">$1</span>');
+document.body.style.setProperty('--h',V?'84px':'68px');$('#top').style.top=V?'150px':'44px';$('#bar').style.top=V?'235px':'122px';$('#tag').textContent=X.tag;
+let t=0;const EV=[],SC=[];function sc(d,h,ev=[]){const e=document.createElement('div');e.className='sc';e.style.top=V?'275px':'150px';e.style.bottom=V?'400px':'36px';e.style.zoom=V?1.14:1;e.innerHTML=h;$('#S').append(e);SC.push([e,t,t+d]);EV.push([t+.05,'whoosh']);ev.forEach(([a,k])=>EV.push([t+a,k]));t+=d}
+const A=(d,h)=>`<div data-a="${d}">${h}</div>`;
+sc(4.5,A(.1,`<h1>${m(X.hook)}</h1>`)+A(1.5,`<p>${m(X.hookSub)}</p>`),[[1.5,'pop']]);
+sc(2.6+X.cas.lignes.length*1.1,A(.1,`<h2>${m(X.cas.titre)}</h2>`)+A(.5,`<div class="card"><div class="k">${m(X.cas.piece)}</div>${X.cas.lignes.map((l,i)=>`<div class="row" data-a="${.9+i*.9}"><span>${m(l[0])}</span><b>${m(f(l[1]))}</b></div>`).join('')}</div>`),X.cas.lignes.map((l,i)=>[.9+i*.9,'pop']));
+sc(4.6,A(.1,`<h2 class="c">${m(X.question)}</h2>`)+`<div id="cd"></div>`+A(.8,`<p class="c">Réponds en commentaire</p>`),[[1.2,'tick'],[2.2,'tick'],[3.2,'tick']]);const Q=t-4.6;
+sc(5.2,A(.1,`<h2>Le piège</h2>`)+A(.6,`<div class="card bad"><h2>${m(X.piege.erreur)}</h2></div>`)+A(2,`<p>${m(X.piege.pourquoi)}</p>`),[[.6,'buzz'],[2,'pop']]);
+const J=X.journal,L=J.lignes;let D=0,C=0;if(!J.calcul)L.forEach(l=>{D+=l[2]||0;C+=l[3]||0});window.ERR=!J.calcul&&D!==C?`JOURNAL DESEQUILIBRE ${D} / ${C}`:'';
+sc(4.2+L.length*1.3,A(.1,`<h2>${m(J.titre)}</h2>`)+A(.4,`<div class="card">${J.calcul?L.map((l,i)=>`<div class="row" data-a="${.8+i*1.3}"><span>${m(l[0])}</span><b>${m(f(l[1]))}</b></div>`).join(''):`<div class="j h"><div>COMPTE</div><div>DÉBIT</div><div>CRÉDIT</div></div>`+L.map((l,i)=>`<div class="j" data-a="${.8+i*1.3}"><div>${l[0]}<span>${m(l[1])}</span></div><div>${f(l[2])}</div><div>${f(l[3])}</div></div>`).join('')}</div>`)+A(1+L.length*1.3,`<div class="ok" style="width:max-content;margin:auto">✓ ${J.calcul?'Le compte est bon':'Débit = Crédit'}</div>`),[...L.map((l,i)=>[.8+i*1.3,'key']),[1+L.length*1.3,'ok']]);
+sc(2.8+X.retenir.length*1.5,A(.1,`<h1>À <span class="g">retenir</span></h1>`)+X.retenir.map((r,i)=>A(.6+i*1.4,`<div class="n"><i>${i+1}</i><div>${m(r)}</div></div>`)).join(''),X.retenir.map((r,i)=>[.6+i*1.4,'pop']));
+sc(5,A(.1,`<div class="card c"><span style="font:800 88px Poppins;letter-spacing:-3px">Compta<span style="color:#00A798">Lab</span></span></div>`)+A(.5,`<h2 class="c">Entraîne-toi sur <span class="y">des cas concrets</span></h2>`)+A(.9,`<div class="pill" style="width:max-content;margin:auto">12 missions gratuites</div>`)+A(1.3,`<p class="c" style="color:#5FE6D7;font-size:46px;font-weight:800">comptalab.realplatform.net</p>`)+A(1.6,`<p class="c">WhatsApp : +241&nbsp;76&nbsp;41&nbsp;05&nbsp;15</p>`),[[.9,'ok']]);
+window.TOTAL=t;window.EV=EV;window.MID=SC.map(s=>s[2]-.4);const cl=x=>Math.min(1,Math.max(0,x)),bk=x=>1+2.4*(x-1)**3+1.4*(x-1)**2;
+window.check=()=>SC.map(([e],i)=>{let h=-30,w=0;[...e.children].forEach(c=>h+=c.offsetHeight+30);e.querySelectorAll('*').forEach(c=>{if(c.scrollWidth>c.clientWidth+2&&c.clientWidth)w=1});return h>e.clientHeight||w?`SCENE ${i+1} DEBORDE (${h}/${e.clientHeight}${w?', largeur':''})`:''}).filter(Boolean);
+window.seek=T=>{$('#bar b').style.width=100*T/t+'%';SC.forEach(([e,a,b],i)=>{const on=T>=a&&T<b;e.style.opacity=on?(i==SC.length-1?1:cl((b-T)/.25)):0;if(on)e.querySelectorAll('[data-a]').forEach(c=>{const x=cl((T-a-c.dataset.a)/.45);c.style.opacity=cl(x*2.5);c.style.transform=`translateY(${(1-bk(x))*60}px)`})});
+const r=T-Q-1.2;$('#cd').textContent=r<0?'3':Math.max(1,3-Math.floor(r));$('#cd').style.transform=`scale(${1+.25*cl(1-((r+9)%1)*4)})`};seek(0)
+</script>
